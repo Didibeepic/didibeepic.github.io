@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Didibee 🍿 – On regarde quoi cette semaine ?</title>
+<meta name="description" content="Didibee 🍿 : quoi regarder cette semaine, films et séries Netflix, Prime Video, cinéma.">
+<link rel="icon" href="avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh;color:#fff;background:#000;display:flex;justify-content:center;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:60vh;pointer-events:none;
+background:radial-gradient(ellipse at 10% 45%,rgba(176,124,40,.85) 0%,transparent 45%),radial-gradient(ellipse at 75% 40%,rgba(175,35,35,.9) 0%,transparent 50%),linear-gradient(to bottom,#120806 0%,transparent 100%);filter:blur(10px)}
+.wrap{position:relative;width:100%;max-width:460px;padding:150px 24px 40px;text-align:center}
+.avatar{width:146px;height:146px;border-radius:50%;display:block;margin:0 auto 18px;object-fit:cover}
+h1{font-weight:800;font-size:32px}
+.bio{font-size:18px;margin-top:14px}
+.socials{display:flex;justify-content:center;gap:34px;margin:26px 0 30px}
+.socials a{display:inline-flex}
+.socials svg{width:34px;height:34px}
+.card{background:#262626;border:1px solid #3a3a3a;border-radius:28px;overflow:hidden;margin-bottom:18px}
+.card .head{padding:26px 16px 22px}
+.card h2{font-size:18px;font-weight:800}
+.card .sub{color:#cfcfcf;font-size:15px;margin-top:6px}
+.card .mid{border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a;padding:28px 24px}
+.card .cta{display:block;background:#000;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:18px;border-radius:40px}
+.card .foot{text-align:left;padding:20px 24px;font-weight:800;font-size:16px}
+.btn{display:block;background:#262626;border:1px solid #3a3a3a;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:20px;border-radius:40px;margin-bottom:18px}
+.reco{margin:0 0 22px}
+.reco h2{font-size:13px;font-weight:800;letter-spacing:2px;color:#e0a04a;margin-bottom:10px}
+.reco .btn{margin:0;border-color:#c0392b}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="avatar" src="avatar.png" alt="Didibee 🍿">
+  <h1>Didibee 🍿</h1>
+  <p class="bio">On regarde quoi cette semaine ?</p>
+
+  <nav class="socials">
+    <a href="https://www.instagram.com/didibeeeatpopcorn/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="#fff"/></svg></a>
+    <a href="https://www.tiktok.com/@didibeeeatpopcorn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+    <a href="mailto:didibee.popcorn@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M3 6.5l9 6.5 9-6.5" stroke="#000" stroke-width="1.8" fill="none"/></svg></a>
+    <a href="https://www.youtube.com/@Didibeeeatpopcorn" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5" fill="#fff"/><path d="M10 9v6l5-3z" fill="#000"/></svg></a>
+  </nav>
+
+  <!-- RECOMMANDATION : remplie par Claude si besoin -->
+  <div id="reco"></div>
+
+  <div class="card">
+    <div class="head"><h2>Follow me on Youtube</h2><p class="sub">Les actus cinés en grand format</p></div>
+    <div class="mid"><a class="cta" href="https://www.youtube.com/@Didibeeeatpopcorn?sub_confirmation=1">S'abonner</a></div>
+    <div class="foot">Didibee 🍿</div>
+  </div>
+</main>
+<script>
+const RECO = null; // ex. { titre: "Titre", lien: "https://..." }
+if (RECO) document.getElementById('reco').innerHTML =
+  '<section class="reco"><h2>RECOMMANDATION</h2><a class="btn" href="'+RECO.lien+'">'+RECO.titre+'</a></section>';
+</script>
+</body>
+</html>
