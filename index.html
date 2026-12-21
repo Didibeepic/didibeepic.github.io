@@ -10,20 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{min-height:100%;background:#1c0238}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 18%,rgba(239,190,254,.55) 0%,transparent 45%),radial-gradient(ellipse at 88% 30%,rgba(140,60,220,.65) 0%,transparent 50%),radial-gradient(ellipse at 40% 95%,rgba(239,190,254,.25) 0%,transparent 50%),linear-gradient(180deg,#370571 0%,#24034a 60%,#14012a 100%);filter:blur(8px)}
+html{min-height:100%;background:#a48fb8}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 20% 12%,rgba(239,190,254,.75) 0%,transparent 50%),radial-gradient(ellipse at 85% 35%,rgba(120,70,170,.45) 0%,transparent 55%),radial-gradient(ellipse at 30% 90%,rgba(90,50,130,.35) 0%,transparent 55%),linear-gradient(180deg,#c9b3dd 0%,#9d84b8 45%,#7b5f9c 100%);filter:blur(12px)}
 body{font-family:'Rubik',sans-serif;min-height:100vh;color:#fff;display:flex;justify-content:center}
 .wrap{width:100%;max-width:460px;padding:48px 22px 40px;text-align:center}
-.avatar{width:132px;height:132px;border-radius:50%;display:block;margin:0 auto 14px;object-fit:cover;box-shadow:0 0 0 3px #EFBEFE,0 0 40px rgba(239,190,254,.55)}
+.avatar{width:132px;height:132px;border-radius:50%;display:block;margin:0 auto 14px;object-fit:cover;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 0 36px rgba(239,190,254,.6)}
 h1{font-weight:800;font-size:30px;letter-spacing:.3px}
-.bio{font-size:16px;margin-top:8px;color:#EFBEFE}
+.bio{font-size:16px;margin-top:8px;color:#fff;opacity:.95}
 .socials{display:flex;justify-content:center;gap:26px;margin:22px 0 26px}
 .socials a{color:#fff;display:inline-flex}
 .socials svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.8}
 .socials svg.f{fill:#fff;stroke:none}
 .btn{display:flex;align-items:center;justify-content:center;position:relative;width:100%;min-height:62px;
-border:1.5px solid rgba(239,190,254,.8);border-radius:16px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;
-letter-spacing:.3px;margin-bottom:16px;padding:12px 56px;background:rgba(55,5,113,.45);cursor:pointer}
+border:1.5px solid rgba(255,255,255,.8);border-radius:16px;color:#fff;text-decoration:none;font-weight:700;font-size:16px;
+letter-spacing:.3px;margin-bottom:16px;padding:12px 56px;background:rgba(255,255,255,.12);cursor:pointer}
 .btn .ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:46px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center}
 .btn .chev{position:absolute;right:18px;top:50%;transform:translateY(-50%);transition:transform .2s}
 .btn.open .chev{transform:translateY(-50%) rotate(180deg)}
@@ -37,7 +37,8 @@ letter-spacing:.3px;margin-bottom:16px;padding:12px 56px;background:rgba(55,5,11
 .card p{font-weight:600;font-size:16px;line-height:1.5;padding:18px 24px 4px}
 .card .cta{display:block;margin:16px 24px 24px;background:#370571;color:#fff;text-decoration:none;text-align:center;font-weight:700;padding:16px;border-radius:14px}
 .reco{margin:0 0 22px}
-.reco h2{font-size:13px;font-weight:700;letter-spacing:2px;color:#EFBEFE;margin-bottom:10px}
+.reco h2{font-size:13px;font-weight:700;letter-spacing:2px;color:#fff;margin-bottom:10px}
+.reco .card{margin:0}
 .reco .btn{background:#EFBEFE;color:#370571;border-color:#EFBEFE;font-weight:800;margin:0}
 footer{font-size:12px;opacity:.7;margin-top:22px}
 </style>
@@ -80,9 +81,14 @@ footer{font-size:12px;opacity:.7;margin-top:22px}
   <footer>© Didibee</footer>
 </main>
 <script>
-const RECO = null; // ex. { titre: "Nom du son – Artiste", lien: "https://..." }
-if (RECO) document.getElementById('reco').innerHTML =
-  '<section class="reco"><h2>RECOMMANDATION</h2><a class="btn" href="'+RECO.lien+'">'+RECO.titre+'</a></section>';
+const RECO = null; // ex. { titre: "Nom du son – Artiste", lien: "https://youtu.be/XXXX" ou lien Spotify }
+function embed(l){let m=l.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);if(m)return {src:'https://www.youtube-nocookie.com/embed/'+m[1],h:'',yt:1};
+ m=l.match(/open\.spotify\.com\/(track|album|playlist)\/(\w+)/);if(m)return {src:'https://open.spotify.com/embed/'+m[1]+'/'+m[2],h:m[1]=='track'?152:352};return null}
+if (RECO){const e=embed(RECO.lien);let h='<section class="reco"><h2>RECOMMANDATION</h2>';
+ if(e&&e.yt) h+='<div class="card"><div class="vid"><iframe src="'+e.src+'" title="'+RECO.titre+'" allowfullscreen></iframe></div><p>'+RECO.titre+'</p><a class="cta" href="'+RECO.lien+'">Regarder sur YouTube</a></div>';
+ else if(e) h+='<div class="card"><iframe src="'+e.src+'" style="display:block;width:100%;height:'+e.h+'px;border:0" allow="encrypted-media" title="'+RECO.titre+'"></iframe><p>'+RECO.titre+'</p><a class="cta" href="'+RECO.lien+'">Écouter sur Spotify</a></div>';
+ else h+='<a class="btn" href="'+RECO.lien+'">'+RECO.titre+'</a>';
+ document.getElementById('reco').innerHTML=h+'</section>';}
 const b=document.getElementById('ytBtn'),p=document.getElementById('ytPanel');
 function t(){const o=p.classList.toggle('show');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
 b.addEventListener('click',t);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
