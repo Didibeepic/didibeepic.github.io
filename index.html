@@ -81,7 +81,7 @@ footer{font-size:12px;opacity:.7;margin-top:22px}
   <footer>© Didibee</footer>
 </main>
 <script>
-const RECO = null; // ex. { titre: "Nom du son – Artiste", lien: "https://youtu.be/XXXX" ou lien Spotify }
+const RECO = { titre: "Matcha – Lagui, Freeze corleone", lien: "https://open.spotify.com/track/3kCbnSnuyn0LrmyZz4QYKi" }; // Boost Lagui du 25/12 19h15 – à retirer le 27/12 19h15
 function embed(l){let m=l.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);if(m)return {src:'https://www.youtube-nocookie.com/embed/'+m[1],h:'',yt:1};
  m=l.match(/open\.spotify\.com\/(track|album|playlist)\/(\w+)/);if(m)return {src:'https://open.spotify.com/embed/'+m[1]+'/'+m[2],h:m[1]=='track'?152:352};return null}
 if (RECO){const e=embed(RECO.lien);let h='<section class="reco"><h2>RECOMMANDATION</h2>';
